@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NeuroLearn</title>
+  <meta name="claude:search" content="NeuroLearn is an all-in-one study app for students with personal accounts and study groups matched by major and level: an AI tutor, a smart library that turns documents into summaries, flashcards and quizzes, a 3D knowledge universe of concepts, a study planner, a focus timer, an exam simulator and spaced-repetition flashcards. A dark, glowing dashboard tracks a digital learning twin of the student's mastery by subject. Works in English, French and Arabic." />
+  <meta name="description" content="NeuroLearn: AI tutor, digital learning twin, knowledge universe, smart planner, exam simulator and spaced repetition in one workspace." />
+  <meta name="theme-color" content="#0a0b14" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lexend:wght@600;700&family=Poppins:wght@600;700&family=Nunito:wght@700;800&family=Quicksand:wght@600;700&family=Playfair+Display:wght@600;700&family=Manrope:wght@600;800&family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body class="signed-out">
+  <!-- shared SVG gradients -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gradA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+      <linearGradient id="gradFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b7bff" stop-opacity=".35"/><stop offset="1" stop-color="#8b7bff" stop-opacity="0"/></linearGradient>
+    </defs>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="deco" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/dashboard">
+        <span class="logo" data-logo="36"><img src="icons/icon.svg" width="36" height="36" alt=""/></span>
+        <span class="brand-text"><b class="wordmark">Neuro<span>Learn</span></b><small>intelligent student workspace</small></span>
+      </a>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot" id="sidebar-foot"></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn only-mobile" id="menu-btn" aria-label="Menu"></button>
+        <button class="search-trigger" id="search-btn"></button>
+        <div class="topbar-right">
+          <a class="xp-pill" id="xp-pill" href="#/account"></a>
+          <span class="pill" id="ai-pill"></span>
+          <div class="lang-switch" id="lang-switch"></div>
+          <button class="icon-btn" id="theme-btn" aria-label="Toggle theme"></button>
+        </div>
+      </header>
+      <div class="view" id="view" tabindex="-1"></div>
+    </main>
+  </div>
+
+  <div id="auth" class="auth-root" hidden></div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <div id="boot-error" class="boot-error" hidden></div>
+
+  <script>
+    window.addEventListener("error", function (e) {
+      var b = document.getElementById("boot-error");
+      b.hidden = false; b.textContent = "Error: " + e.message + " (" + (e.filename || "").split("/").pop() + ":" + e.lineno + ")";
+    });
+  </script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/groups.js"></script>
+  <script src="js/fun.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/tutor.js"></script>
+  <script src="js/views/library.js"></script>
+  <script src="js/views/universe.js"></script>
+  <script src="js/views/twin.js"></script>
+  <script src="js/views/planner.js"></script>
+  <script src="js/views/focus.js"></script>
+  <script src="js/views/exams.js"></script>
+  <script src="js/views/memory.js"></script>
+  <script src="js/views/reverse.js"></script>
+  <script src="js/views/mistakes.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/views/groups.js"></script>
+  <script src="js/views/challenges.js"></script>
+  <script src="js/views/account.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

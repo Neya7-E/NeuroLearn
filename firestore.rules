@@ -1,0 +1,80 @@
+rules_version = '2';
+// NeuroLearn — Firestore security rules.
+// Paste this whole file in Firebase console → Firestore Database → Règles (Rules) → Publier (Publish).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    // every write made by the app records its author in _by
+    function stampedByMe() { return request.resource.data._by == me(); }
+    function small() { return request.resource.data.size() < 60; }
+
+    // ---------- each student's private account (progress, cards, chats, library): only them
+    match /data/users/{uid}/{rest=**} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+
+    // ---------- study groups: visible to every signed-in student
+    match /groups/{gid} {
+      function group() { return get(/databases/$(database)/documents/groups/$(gid)).data; }
+      function isOwner() { return signedIn() && group()._by == me(); }
+
+      allow read: if signedIn();
+      allow create: if signedIn() && stampedByMe() && small()
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60;
+      // the owner edits the group; a joining or leaving member may only change the member count
+      allow update: if signedIn() && (resource.data._by == me()
+        || request.resource.data.diff(resource.data).affectedKeys().hasOnly(["count"]));
+      allow delete: if signedIn() && resource.data._by == me();
+
+      // members: the owner adds/removes anyone; a student may join an open group, update or remove only their own card
+      match /members/{mid} {
+        allow read: if signedIn();
+        allow create: if signedIn() && stampedByMe() && small()
+          && (isOwner() || (request.resource.data._u == me() && group().open == true));
+        allow update: if signedIn() && (resource.data._u == me() || isOwner()) && small();
+        allow delete: if signedIn() && (resource.data._u == me() || isOwner());
+      }
+
+      // join requests: the student creates/cancels their own; the owner accepts or refuses
+      match /requests/{mid} {
+        allow read: if signedIn();
+        allow create: if signedIn() && stampedByMe() && small()
+          && !exists(/databases/$(database)/documents/groups/$(gid)/members/$(mid));
+        allow update: if signedIn() && (resource.data._by == me() || isOwner()) && small();
+        allow delete: if signedIn() && (resource.data._by == me() || isOwner());
+      }
+
+      // chat: only members post, and only as themselves (the member card named in "by" must be theirs)
+      match /messages/{id} {
+        allow read: if signedIn();
+        allow create: if signedIn() && stampedByMe() && small()
+          && request.resource.data.by is string
+          && get(/databases/$(database)/documents/groups/$(gid)/members/$(request.resource.data.by)).data._u == me()
+          && (!("text" in request.resource.data) || request.resource.data.text.size() <= 4000);
+        allow update: if false;
+        allow delete: if signedIn() && (resource.data._by == me() || isOwner());
+      }
+    }
+
+    // ---------- friend challenges: anyone signed in with the code can play
+    match /duels/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && stampedByMe() && request.resource.data.size() < 40;
+      allow update, delete: if signedIn() && resource.data._by == me();
+
+      match /results/{id} {
+        allow read: if signedIn();
+        allow create: if signedIn() && stampedByMe() && small();
+        allow update: if signedIn() && stampedByMe() && resource.data._by == me() && small();
+        allow delete: if false;
+      }
+    }
+
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

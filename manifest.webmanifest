@@ -1,0 +1,13 @@
+{
+  "name": "NeuroLearn — intelligent student workspace",
+  "short_name": "NeuroLearn",
+  "description": "AI tutor, digital learning twin, knowledge universe, planner, exam simulator and spaced repetition in one workspace.",
+  "start_url": "./index.html#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0b14",
+  "theme_color": "#0a0b14",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

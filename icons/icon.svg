@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="nlA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+    <radialGradient id="nlG" cx=".22" cy=".12" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="nlS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#nlA)"/>
+  <rect width="64" height="64" rx="18" fill="url(#nlG)"/>
+  <rect x=".75" y=".75" width="62.5" height="62.5" rx="17.3" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round">
+    <path d="M19 45 L11 52"/><path d="M45 19 L53 12"/><path d="M19 20 L11 13"/><path d="M45 44 L53 51"/>
+  </g>
+  <path d="M19 45V21L45 43V19" fill="none" stroke="url(#nlS)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff"><circle cx="19" cy="45" r="5.2"/><circle cx="45" cy="19" r="5.2"/><circle cx="11" cy="52" r="2"/><circle cx="53" cy="12" r="2"/><circle cx="11" cy="13" r="1.6" opacity=".8"/><circle cx="53" cy="51" r="1.6" opacity=".8"/></g>
+  <g fill="#6366f1"><circle cx="19" cy="45" r="2.1"/><circle cx="45" cy="19" r="2.1"/></g>
+</svg>
